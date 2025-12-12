@@ -4,7 +4,7 @@ version = "0.10.0"
 authors = [
     "Nick Davies <github@nicolasdavies.com.au>",
 ]
-edition = "2021"
+edition = "2024"
 default-run = "aoc_solutions"
 publish = false
 
