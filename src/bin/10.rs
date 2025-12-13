@@ -34,7 +34,7 @@ fn is_special(cycle: u32) -> bool {
     if cycle < 20 {
         false
     } else {
-        (cycle - 20) % 40 == 0
+        (cycle - 20).is_multiple_of(40)
     }
 }
 

@@ -16,19 +16,17 @@ fn build_cost_map(map: &Map<u32>, end: &Location) -> Map<Option<usize>> {
 
     while !to_visit.is_empty() {
         let (_, dist, current) = to_visit.pop().unwrap();
-        if let Some(existing_dist) = cost_map.get(&current) {
-            if existing_dist <= &dist {
+        if let Some(existing_dist) = cost_map.get(&current)
+            && existing_dist <= &dist {
                 continue;
             }
-        }
         *cost_map.get_mut(&current) = Some(dist);
         let current_height = map.get(&current);
         for direction in Direction::all() {
-            if let Some(next) = map.go_direction(&current, direction) {
-                if *current_height <= map.get(&next) + 1 {
+            if let Some(next) = map.go_direction(&current, direction)
+                && *current_height <= map.get(&next) + 1 {
                     to_visit.push((Reverse(dist + 1), dist + 1, next.clone()))
                 }
-            }
         }
     }
 
@@ -67,11 +65,10 @@ pub fn part_two(input: &str, _run_type: RunType) -> Result<Option<usize>, anyhow
     let mut best: Option<usize> = None;
     for row in heights.iter() {
         for (loc, v) in row {
-            if *v == 'a' as u32 {
-                if let Some(dist) = cost_map.get(&loc) {
+            if *v == 'a' as u32
+                && let Some(dist) = cost_map.get(&loc) {
                     best = Some(std::cmp::min(best.unwrap_or(*dist), *dist));
                 }
-            }
         }
     }
 

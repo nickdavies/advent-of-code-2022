@@ -47,7 +47,7 @@ fn build_for_y(
             beacon_cols.insert(beacon.0);
         }
         let row_dist = target_y.abs_diff(sensor.1);
-        let dist = sensor.manhattan_dist(&beacon);
+        let dist = sensor.manhattan_dist(beacon);
         // If our target row is further away than the distance
         // between the becon and the sensor it has no effect on this row
         let remaining = dist as i64 - row_dist as i64;
@@ -88,11 +88,11 @@ pub fn part_one(input: &str, run_type: RunType) -> Result<Option<i64>, anyhow::E
 fn find_special_range(
     max_y: i64,
     sensors: &[(UnboundLocation, UnboundLocation)],
-) -> Option<(i64, (Vec<InclusiveRange<i64>>, BTreeSet<i64>))> {
+) -> Option<(i64, Vec<InclusiveRange<i64>>)> {
     for i in 0..=max_y {
-        let (merged_ranges, beacon_cols) = build_for_y(i, &sensors);
+        let merged_ranges = build_for_y(i, sensors).0;
         if merged_ranges.len() != 1 {
-            return Some((i, (merged_ranges, beacon_cols)));
+            return Some((i, merged_ranges));
         }
     }
     None
@@ -105,12 +105,10 @@ pub fn part_two(input: &str, run_type: RunType) -> Result<Option<i64>, anyhow::E
     };
 
     let sensors = parse(input).context("failed to parse input")?;
-    let (y, (ranges, beacons)) =
+    let (y, ranges) =
         find_special_range(target_y, &sensors).context("failed to find special range")?;
     if ranges.len() != 2 {
-        return Err(anyhow!(
-            "got unusual ranges result at {y}: {ranges:?}, {beacons:?}"
-        ));
+        return Err(anyhow!("got unusual ranges result at {y}: {ranges:?}"));
     }
 
     Ok(Some(ranges[0].end * 4000000 + y))
