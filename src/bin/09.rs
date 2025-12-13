@@ -2,7 +2,7 @@ advent_of_code::solution!(9);
 
 use advent_of_code::template::RunType;
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use aoc_lib::grid::{Direction, UnboundLocation};
 use aoc_lib::parse::preamble::*;
 use std::collections::BTreeSet;

@@ -2,7 +2,7 @@ advent_of_code::solution!(5);
 
 use advent_of_code::template::RunType;
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 
 #[derive(Debug)]
 struct Command {

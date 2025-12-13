@@ -2,7 +2,7 @@ advent_of_code::solution!(1);
 
 use advent_of_code::template::RunType;
 
-use anyhow::{anyhow, Context};
+use anyhow::{Context, anyhow};
 use aoc_lib::parse::preamble::*;
 
 use std::collections::BinaryHeap;

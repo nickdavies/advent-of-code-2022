@@ -8,11 +8,7 @@ use aoc_lib::parse::preamble::*;
 #[allow(clippy::comparison_chain)]
 fn sort_pairs(a: (u32, u32), b: (u32, u32)) -> ((u32, u32), (u32, u32)) {
     if a.0 == b.0 {
-        if a.1 >= b.1 {
-            (a, b)
-        } else {
-            (b, a)
-        }
+        if a.1 >= b.1 { (a, b) } else { (b, a) }
     } else if a.0 < b.0 {
         (a, b)
     } else {

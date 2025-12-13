@@ -4,7 +4,7 @@ use advent_of_code::template::RunType;
 
 use aoc_lib::parse::preamble::*;
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use std::collections::BTreeSet;
 
 fn get_priority(c: char) -> Result<u32> {
