@@ -51,12 +51,12 @@ fn build_for_y(
         // If our target row is further away than the distance
         // between the becon and the sensor it has no effect on this row
         let remaining = dist as i64 - row_dist as i64;
-        if remaining <= 0 {
+        if remaining < 0 {
             continue;
         }
         ranges.push(InclusiveRange {
             start: sensor.0 - remaining,
-            end: sensor.0 + remaining + 1,
+            end: sensor.0 + remaining,
         });
     }
 
@@ -74,7 +74,7 @@ pub fn part_one(input: &str, run_type: RunType) -> Result<Option<i64>, anyhow::E
 
     let mut out: i64 = 0;
     for range in merged_ranges {
-        out += range.end - range.start;
+        out += range.end - range.start + 1;
         for beacon in &beacon_cols {
             let included = range.includes(*beacon);
             if included {
@@ -111,7 +111,7 @@ pub fn part_two(input: &str, run_type: RunType) -> Result<Option<i64>, anyhow::E
         return Err(anyhow!("got unusual ranges result at {y}: {ranges:?}"));
     }
 
-    Ok(Some(ranges[0].end * 4000000 + y))
+    Ok(Some((ranges[0].end + 1) * 4000000 + y))
 }
 
 #[cfg(test)]
